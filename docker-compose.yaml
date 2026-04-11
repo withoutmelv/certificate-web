@@ -1,0 +1,17 @@
+services:
+  app:
+    # build:
+    #   context: .
+    #   dockerfile: Dockerfile
+    image: certificate-web:latest
+    container_name: certificate-web-container
+    environment:
+      NODE_ENV: production
+      HOSTNAME: 0.0.0.0
+      PORT: 3000
+      NEXT_PUBLIC_SUPABASE_URL: https://zwlsffndjvpfjjjxxvkq.supabase.co
+      NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_Fdc3sOvh0fUEJwE3Dj3Nkg_mH2-WsTx
+      SUPABASE_SERVICE_ROLE_KEY: ${SUPABASE_SERVICE_ROLE_KEY:-}
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
