@@ -31,7 +31,7 @@ export type CertificateRepository = {
     id: string,
     status: CertificateRecord["status"],
   ): Promise<CertificateRecord | null>;
-  archiveCertificate(id: string): Promise<void>;
+  deleteCertificate(id: string): Promise<void>;
   createCertificateType(name: string): Promise<CertificateSelectOption>;
   createIssuer(name: string): Promise<CertificateSelectOption>;
 };

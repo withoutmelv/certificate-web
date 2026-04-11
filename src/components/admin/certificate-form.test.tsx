@@ -35,6 +35,7 @@ describe("CertificateForm", () => {
 
     expect(screen.getByLabelText(/certificate number/i)).toHaveValue("CERT-ABCDEFGH");
     expect(screen.getByLabelText(/holder name/i)).toBeInTheDocument();
+    expect(screen.queryByLabelText(/attachment/i)).not.toBeInTheDocument();
   });
 
   it("shows an inline error message when save fails", () => {

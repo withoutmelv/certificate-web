@@ -2,12 +2,10 @@
 
 import { redirect } from "next/navigation";
 
-import { hasSupabaseEnv } from "@/lib/env";
 import { getCertificateRepository } from "@/lib/certificates/service";
 import { initialAdminActionState, type AdminActionState } from "@/lib/forms/action-state";
 import { getMessages } from "@/lib/i18n";
 import { resolveLocale } from "@/lib/i18n/resolve-locale";
-import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { certificateFormSchema } from "@/lib/validators/certificate";
 
 export async function saveCertificateAction(
@@ -33,35 +31,11 @@ export async function saveCertificateAction(
   }
 
   const repository = await getCertificateRepository();
-  const attachment = formData.get("attachment");
-  let attachmentPath: string | null = null;
-
-  if (attachment instanceof File && attachment.size > 0) {
-    if (hasSupabaseEnv()) {
-      const supabase = await createSupabaseServerClient();
-      const fileExtension = attachment.name.split(".").pop() ?? "bin";
-      const filePath = `certificates/${crypto.randomUUID()}.${fileExtension}`;
-      const { error } = await supabase.storage
-        .from("certificate-attachments")
-        .upload(filePath, attachment, {
-          upsert: false,
-        });
-
-      if (error) {
-        return { error: messages.shared.errors.uploadFailed };
-      }
-
-      attachmentPath = filePath;
-    } else {
-      attachmentPath = attachment.name;
-    }
-  }
 
   try {
     await repository.upsertCertificate({
       id: certificateId,
       ...parsed.data,
-      attachmentPath,
     });
   } catch (error) {
     const message =
@@ -78,7 +52,7 @@ export async function saveCertificateAction(
   return initialAdminActionState;
 }
 
-export async function archiveCertificateAction(formData: FormData) {
+export async function deleteCertificateAction(formData: FormData) {
   const certificateId = String(formData.get("id") ?? "").trim();
   const redirectTo =
     String(formData.get("redirectTo") ?? "").trim() || "/admin/certificates";
@@ -88,7 +62,7 @@ export async function archiveCertificateAction(formData: FormData) {
   }
 
   const repository = await getCertificateRepository();
-  await repository.archiveCertificate(certificateId);
+  await repository.deleteCertificate(certificateId);
 
   redirect(redirectTo);
 }

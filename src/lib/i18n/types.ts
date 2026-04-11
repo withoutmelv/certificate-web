@@ -51,7 +51,6 @@ export type Messages = {
       noExpiry: string;
       notes: string;
       status: string;
-      attachment: string;
       holderName: string;
       searchCertificates: string;
       sortCertificates: string;
@@ -63,7 +62,6 @@ export type Messages = {
       invalidCredentials: string;
       nameRequired: string;
       noResults: string;
-      uploadFailed: string;
     };
   };
   public: {
@@ -168,9 +166,7 @@ export type Messages = {
       status: string;
       issuedDate: string;
       expiryDate: string;
-      attachment: string;
       notes: string;
-      currentAttachment: string;
       save: string;
       saving: string;
     };

@@ -26,9 +26,7 @@ describe("CertificatesTable", () => {
             status: "valid",
             issuedAt: "2025-01-01",
             expiresAt: "2026-01-01",
-            attachmentPath: null,
             notes: null,
-            archivedAt: null,
             updatedAt: "2026-04-10T00:00:00.000Z",
           },
         ]}

@@ -27,9 +27,7 @@ create table if not exists certificates (
   status text not null check (status in ('valid', 'revoked', 'suspended')),
   issued_at date not null,
   expires_at date,
-  attachment_path text,
   notes text,
-  archived_at timestamptz,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );

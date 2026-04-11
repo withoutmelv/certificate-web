@@ -15,7 +15,7 @@ export default async function CertificateDetailPage({
   const repository = await getCertificateRepository();
   const record = await repository.getByCertificateNo(certificateNo);
 
-  if (!record || record.archivedAt) {
+  if (!record) {
     notFound();
   }
 

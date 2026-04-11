@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 import {
-  archiveCertificateAction,
+  deleteCertificateAction,
   updateCertificateStatusAction,
 } from "@/app/admin/actions/certificates";
 import { StatusBadge } from "@/components/ui/status-badge";
@@ -70,7 +70,7 @@ export function CertificatesTable({
                     status="revoked"
                   />
                 ) : null}
-                <form action={archiveCertificateAction}>
+                <form action={deleteCertificateAction}>
                   <input name="id" type="hidden" value={record.id} />
                   <input name="redirectTo" type="hidden" value={redirectTo} />
                   <button className="table-button" type="submit">

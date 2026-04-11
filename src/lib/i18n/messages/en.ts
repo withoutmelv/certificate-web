@@ -42,7 +42,6 @@ export const enMessages: Messages = {
       suspended: "Suspended",
     },
     labels: {
-      attachment: "Attachment",
       certificateNo: "Certificate No",
       certificateType: "Certificate Type",
       expiryDate: "Expiry Date",
@@ -63,7 +62,6 @@ export const enMessages: Messages = {
       invalidCredentials: "Invalid email or password.",
       nameRequired: "Name is required.",
       noResults: "No certificate records match the current filter.",
-      uploadFailed: "Attachment upload failed. Please try again.",
     },
   },
   public: {
@@ -197,9 +195,7 @@ export const enMessages: Messages = {
       status: "Status",
       issuedDate: "Issued Date",
       expiryDate: "Expiry Date",
-      attachment: "Attachment",
       notes: "Notes",
-      currentAttachment: "Current attachment:",
       save: "Save Certificate",
       saving: "Saving...",
     },

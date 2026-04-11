@@ -19,9 +19,7 @@ type SupabaseCertificateRow = {
   status: CertificateRecord["status"];
   issued_at: string;
   expires_at: string | null;
-  attachment_path: string | null;
   notes: string | null;
-  archived_at: string | null;
   updated_at: string;
   certificate_types:
     | { id: string; name: string }
@@ -43,6 +41,19 @@ function pickRelation(
   return Array.isArray(relation) ? relation[0] ?? null : relation;
 }
 
+const certificateSelect = `
+  id,
+  certificate_no,
+  holder_name,
+  status,
+  issued_at,
+  expires_at,
+  notes,
+  updated_at,
+  certificate_types(id, name),
+  issuers(id, name)
+`;
+
 function mapRow(row: SupabaseCertificateRow): CertificateRecord {
   const certificateType = pickRelation(row.certificate_types);
   const issuer = pickRelation(row.issuers);
@@ -58,9 +69,7 @@ function mapRow(row: SupabaseCertificateRow): CertificateRecord {
     status: row.status,
     issuedAt: row.issued_at,
     expiresAt: row.expires_at,
-    attachmentPath: row.attachment_path,
     notes: row.notes,
-    archivedAt: row.archived_at,
     updatedAt: row.updated_at,
   };
 }
@@ -70,11 +79,8 @@ export const supabaseCertificateRepository: CertificateRepository = {
     const supabase = await createSupabaseServerClient();
     const { data } = await supabase
       .from("certificates")
-      .select(
-        "id, certificate_no, holder_name, status, issued_at, expires_at, attachment_path, notes, archived_at, updated_at, certificate_types(id, name), issuers(id, name)",
-      )
+      .select(certificateSelect)
       .eq("certificate_no", certificateNo)
-      .is("archived_at", null)
       .maybeSingle();
 
     return data ? mapRow(data as SupabaseCertificateRow) : null;
@@ -83,9 +89,7 @@ export const supabaseCertificateRepository: CertificateRepository = {
     const supabase = await createSupabaseServerClient();
     const { data } = await supabase
       .from("certificates")
-      .select(
-        "id, certificate_no, holder_name, status, issued_at, expires_at, attachment_path, notes, archived_at, updated_at, certificate_types(id, name), issuers(id, name)",
-      )
+      .select(certificateSelect)
       .eq("id", id)
       .maybeSingle();
 
@@ -97,10 +101,7 @@ export const supabaseCertificateRepository: CertificateRepository = {
     const sort = query?.sort ?? "updated_desc";
     let builder = supabase
       .from("certificates")
-      .select(
-        "id, certificate_no, holder_name, status, issued_at, expires_at, attachment_path, notes, archived_at, updated_at, certificate_types(id, name), issuers(id, name)",
-      )
-      .is("archived_at", null);
+      .select(certificateSelect);
 
     if (normalizedStatus && normalizedStatus !== "expired") {
       builder = builder.eq("status", normalizedStatus);
@@ -199,16 +200,13 @@ export const supabaseCertificateRepository: CertificateRepository = {
       status: input.status,
       issued_at: input.issuedAt,
       expires_at: input.expiresAt ?? null,
-      attachment_path: input.attachmentPath ?? null,
       notes: input.notes ?? null,
     };
 
     const { data, error } = await supabase
       .from("certificates")
       .upsert(payload)
-      .select(
-        "id, certificate_no, holder_name, status, issued_at, expires_at, attachment_path, notes, archived_at, updated_at, certificate_types(id, name), issuers(id, name)",
-      )
+      .select(certificateSelect)
       .single();
 
     if (error) {
@@ -226,9 +224,7 @@ export const supabaseCertificateRepository: CertificateRepository = {
         updated_at: new Date().toISOString(),
       })
       .eq("id", id)
-      .select(
-        "id, certificate_no, holder_name, status, issued_at, expires_at, attachment_path, notes, archived_at, updated_at, certificate_types(id, name), issuers(id, name)",
-      )
+      .select(certificateSelect)
       .maybeSingle();
 
     if (error) {
@@ -237,12 +233,13 @@ export const supabaseCertificateRepository: CertificateRepository = {
 
     return data ? mapRow(data as SupabaseCertificateRow) : null;
   },
-  async archiveCertificate(id) {
+  async deleteCertificate(id) {
     const supabase = await createSupabaseServerClient();
-    await supabase
-      .from("certificates")
-      .update({ archived_at: new Date().toISOString() })
-      .eq("id", id);
+    const { error } = await supabase.from("certificates").delete().eq("id", id);
+
+    if (error) {
+      throw error;
+    }
   },
   async createCertificateType(name) {
     const supabase = await createSupabaseServerClient();

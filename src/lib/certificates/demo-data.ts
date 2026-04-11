@@ -23,9 +23,7 @@ export const demoCertificates: CertificateRecord[] = [
     status: "valid",
     issuedAt: "2025-01-10",
     expiresAt: "2027-01-10",
-    attachmentPath: null,
     notes: "Demo seed",
-    archivedAt: null,
     updatedAt: "2026-04-10T00:00:00.000Z",
   },
   {
@@ -39,9 +37,7 @@ export const demoCertificates: CertificateRecord[] = [
     status: "valid",
     issuedAt: "2023-03-01",
     expiresAt: "2024-03-01",
-    attachmentPath: null,
     notes: null,
-    archivedAt: null,
     updatedAt: "2026-04-10T00:00:00.000Z",
   },
   {
@@ -55,9 +51,7 @@ export const demoCertificates: CertificateRecord[] = [
     status: "revoked",
     issuedAt: "2025-05-01",
     expiresAt: "2027-05-01",
-    attachmentPath: null,
     notes: "Revoked demo record",
-    archivedAt: null,
     updatedAt: "2026-04-10T00:00:00.000Z",
   },
 ];

@@ -33,5 +33,4 @@ do update set
   issued_at = excluded.issued_at,
   expires_at = excluded.expires_at,
   notes = excluded.notes,
-  archived_at = null,
   updated_at = now();

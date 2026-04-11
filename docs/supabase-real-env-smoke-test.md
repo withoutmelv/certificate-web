@@ -19,14 +19,13 @@ npm run dev
 In Supabase:
 
 - `certificate_types`, `issuers`, and `certificates` tables exist
-- `certificate-attachments` storage bucket exists and is private
 - At least one admin user exists in `Authentication > Users`
 
 ## 3. Insert One Real Smoke-Test Certificate
 
 Run this in Supabase `SQL Editor`:
 
-[smoke-test-certificate.sql](/Users/withoutmelv/work/certificate-web/.worktrees/certificate-platform-v1/supabase/smoke-test-certificate.sql)
+[smoke-test-certificate.sql](/Users/withoutmelv/work/certificate-web/supabase/smoke-test-certificate.sql)
 
 Expected result:
 
@@ -63,11 +62,15 @@ Expected:
 3. Open `/admin/certificates/new`
 4. Create a second certificate, for example `CERT-REAL-002`
 5. Return to the public homepage and search for `CERT-REAL-002`
+6. Go back to `/admin/certificates` and delete `CERT-REAL-002`
+7. Refresh the list and search `CERT-REAL-002` again on the public homepage
 
 Expected:
 
 - the new certificate shows up in admin immediately
 - public lookup can find the newly created certificate
+- deleted certificates disappear from admin
+- deleted certificates return not found in public lookup
 
 ## 7. Verify Settings
 
@@ -81,24 +84,11 @@ Expected:
 - list pages load
 - new values are saved and displayed after redirect
 
-## 8. Verify Attachment Upload
-
-1. Open `/admin/certificates/new` or edit an existing certificate
-2. Upload a small PDF or image
-3. Save the certificate
-4. In Supabase `Storage`, open `certificate-attachments`
-
-Expected:
-
-- one object appears under `certificates/`
-- the certificate row stores `attachment_path`
-- no public download link is exposed on the public result page
-
-## 9. If Something Fails
+## 8. If Something Fails
 
 Check these first:
 
 - Wrong admin credentials: verify the user exists in `Authentication > Users`
-- Public lookup returns not found: confirm the certificate exists and `archived_at` is `null`
+- Public lookup returns not found: confirm the certificate exists in `public.certificates`
 - Admin pages redirect unexpectedly: clear cookies and log in again
-- Upload fails: confirm the `certificate-attachments` bucket exists and RLS storage policies were applied
+- Delete does not take effect: confirm the row is actually removed from `public.certificates`

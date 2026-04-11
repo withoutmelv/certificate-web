@@ -13,9 +13,7 @@ export type CertificateRecord = {
   status: CertificateBaseStatus;
   issuedAt: string;
   expiresAt: string | null;
-  attachmentPath: string | null;
   notes: string | null;
-  archivedAt: string | null;
   updatedAt: string;
 };
 
@@ -33,7 +31,6 @@ export type CertificateUpsertInput = {
   status: CertificateBaseStatus;
   issuedAt: string;
   expiresAt?: string | null;
-  attachmentPath?: string | null;
   notes?: string | null;
 };
 

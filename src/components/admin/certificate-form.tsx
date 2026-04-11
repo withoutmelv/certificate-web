@@ -120,15 +120,6 @@ export function CertificateForm({
         />
       </label>
       <label className="admin-label">
-        <span>{messages.admin.form.attachment}</span>
-        <input
-          className="admin-input"
-          accept=".pdf,image/*"
-          name="attachment"
-          type="file"
-        />
-      </label>
-      <label className="admin-label">
         <span>{messages.admin.form.notes}</span>
         <textarea
           className="admin-textarea"
@@ -137,11 +128,6 @@ export function CertificateForm({
           defaultValue={initialRecord?.notes ?? ""}
         />
       </label>
-      {initialRecord?.attachmentPath ? (
-        <p className="admin-page__copy">
-          {messages.admin.form.currentAttachment} {initialRecord.attachmentPath}
-        </p>
-      ) : null}
       <button className="button button--primary" disabled={isPending} type="submit">
         {isPending ? messages.admin.form.saving : messages.admin.form.save}
       </button>

@@ -39,13 +39,24 @@ describe("demoCertificateRepository", () => {
     ]);
   });
 
-  it("removes archived records from the default admin list", async () => {
-    await demoCertificateRepository.archiveCertificate("cert-001");
+  it("removes deleted records from the default admin list", async () => {
+    const created = await demoCertificateRepository.upsertCertificate({
+      certificateNo: "CERT-DELETE-LIST-001",
+      holderName: "List Delete",
+      certificateTypeId: "type-001",
+      issuerId: "issuer-001",
+      status: "valid",
+      issuedAt: "2026-04-11",
+      expiresAt: null,
+      notes: null,
+    });
+
+    await demoCertificateRepository.deleteCertificate(created.id);
 
     await expect(demoCertificateRepository.listCertificates()).resolves.not.toEqual(
       expect.arrayContaining([
         expect.objectContaining({
-          certificateNo: "CERT-001",
+          certificateNo: "CERT-DELETE-LIST-001",
         }),
       ]),
     );
@@ -59,6 +70,26 @@ describe("demoCertificateRepository", () => {
     ).resolves.toMatchObject({
       status: "suspended",
     });
+  });
+
+  it("removes deleted records from the repository entirely", async () => {
+    const created = await demoCertificateRepository.upsertCertificate({
+      certificateNo: "CERT-DELETE-001",
+      holderName: "Delete Me",
+      certificateTypeId: "type-001",
+      issuerId: "issuer-001",
+      status: "valid",
+      issuedAt: "2026-04-11",
+      expiresAt: null,
+      notes: null,
+    });
+
+    await demoCertificateRepository.deleteCertificate(created.id);
+
+    await expect(demoCertificateRepository.getById(created.id)).resolves.toBeNull();
+    await expect(
+      demoCertificateRepository.getByCertificateNo("CERT-DELETE-001"),
+    ).resolves.toBeNull();
   });
 
   it("returns paginated certificate results", async () => {

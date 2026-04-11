@@ -42,7 +42,6 @@ export const zhMessages: Messages = {
       suspended: "已暂停",
     },
     labels: {
-      attachment: "附件",
       certificateNo: "证书编号",
       certificateType: "证书类型",
       expiryDate: "到期日期",
@@ -63,7 +62,6 @@ export const zhMessages: Messages = {
       invalidCredentials: "邮箱或密码错误。",
       nameRequired: "名称不能为空。",
       noResults: "当前筛选条件下没有匹配的证书记录。",
-      uploadFailed: "附件上传失败，请重试。",
     },
   },
   public: {
@@ -197,9 +195,7 @@ export const zhMessages: Messages = {
       status: "状态",
       issuedDate: "签发日期",
       expiryDate: "到期日期",
-      attachment: "附件",
       notes: "备注",
-      currentAttachment: "当前附件：",
       save: "保存证书",
       saving: "保存中...",
     },

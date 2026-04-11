@@ -59,11 +59,10 @@ function filterRecords(query?: CertificateListQuery | CertificateListPageQuery) 
       item.certificateNo.toLowerCase().includes(search) ||
       item.holderName.toLowerCase().includes(search);
     const matchesStatus = !status || getDisplayStatus(item) === status;
-    const isVisibleInAdminList = item.archivedAt === null;
     const matchesWindow =
       windowMode !== "expiring_soon" || isExpiringSoon(item);
 
-    return isVisibleInAdminList && matchesSearch && matchesStatus && matchesWindow;
+    return matchesSearch && matchesStatus && matchesWindow;
   });
 }
 
@@ -121,9 +120,7 @@ export const demoCertificateRepository: CertificateRepository = {
       status: input.status,
       issuedAt: input.issuedAt,
       expiresAt: input.expiresAt ?? null,
-      attachmentPath: input.attachmentPath ?? null,
       notes: input.notes ?? null,
-      archivedAt: null,
       updatedAt: new Date().toISOString(),
     };
 
@@ -150,14 +147,14 @@ export const demoCertificateRepository: CertificateRepository = {
     existing.updatedAt = new Date().toISOString();
     return existing;
   },
-  async archiveCertificate(id) {
-    const existing = certificateStore.find((item) => item.id === id);
-    if (!existing) {
+  async deleteCertificate(id) {
+    const existingIndex = certificateStore.findIndex((item) => item.id === id);
+
+    if (existingIndex < 0) {
       return;
     }
 
-    existing.archivedAt = new Date().toISOString();
-    existing.updatedAt = new Date().toISOString();
+    certificateStore.splice(existingIndex, 1);
   },
   async createCertificateType(name) {
     const option = {
